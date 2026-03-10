@@ -1,5 +1,5 @@
-@use 'styles/variables';
-@use 'styles/colors';
+@use "styles/variables";
+@use "styles/colors";
 body,
 html,
 * {
@@ -10,5 +10,5 @@ html,
 
 body {
   background-color: colors.$color-body-22;
-  font-family: 'Roboto', sans-serif;
+  font-family: "Roboto", sans-serif;
 }

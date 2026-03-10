@@ -1,5 +1,5 @@
-@use 'styles/variables';
-@use 'styles/colors';
+@use "styles/variables";
+@use "styles/colors";
 .button {
   font-weight: 400;
   font-size: 18px;
@@ -16,7 +16,7 @@
   border: colors.$color-primary;
 
   cursor: pointer;
-  font-family: 'Roboto', sans-serif;
+  font-family: "Roboto", sans-serif;
 
   &:hover {
     background-color: colors.$color-primary-hover;

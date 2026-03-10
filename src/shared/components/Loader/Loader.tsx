@@ -1,26 +1,36 @@
-'use client';
-import React, { useMemo } from 'react';
+"use client";
+import React, { useMemo } from "react";
 
-import styles from './Loader.module.scss';
+import styles from "./Loader.module.scss";
 
 export type LoaderProps = {
-  size?: 's' | 'm' | 'l' | 'xxl';
+  size?: "s" | "m" | "l" | "xxl";
   className?: string;
-  color?: 'primary' | 'secondary' | 'accent';
+  color?: "primary" | "secondary" | "accent";
 };
 
-const Loader: React.FC<LoaderProps> = ({ className = '', size = 'l', color = 'primary' }) => {
+const Loader: React.FC<LoaderProps> = ({
+  className = "",
+  size = "l",
+  color = "primary",
+}) => {
   const loaderClassName = useMemo(
-    () => [styles.loader, className].filter(Boolean).join(' '),
-    [className]
+    () => [styles.loader, className].filter(Boolean).join(" "),
+    [className],
   );
   const svgClassName = useMemo(
-    () => [styles.loaderImg, styles[size], styles[color]].filter(Boolean).join(' '),
-    [color, size]
+    () =>
+      [styles.loaderImg, styles[size], styles[color]].filter(Boolean).join(" "),
+    [color, size],
   );
 
   return (
-    <div className={loaderClassName} role="status" aria-live="polite" aria-label="Loading">
+    <div
+      className={loaderClassName}
+      role="status"
+      aria-live="polite"
+      aria-label="Loading"
+    >
       <svg
         className={svgClassName}
         viewBox="0 0 24 24"

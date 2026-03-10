@@ -1,8 +1,8 @@
-'use client';;
+"use client";
 function App() {
-   return (
+  return (
     <>
-     <h1>Главная страница</h1>
+      <h1>Главная страница</h1>
     </>
   );
 }

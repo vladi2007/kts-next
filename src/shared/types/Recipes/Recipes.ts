@@ -47,19 +47,18 @@ export type RecipeData = {
   directions: Direction[];
   category: Category;
 };
-export type RecipeDataMeta = 
-  {
-data: RecipeData[]
-  meta: RecipeMeta
+export type RecipeDataMeta = {
+  data: RecipeData[];
+  meta: RecipeMeta;
 };
-export type RecipeMeta={
+export type RecipeMeta = {
   pagination: {
-      page: number;
-      pageSize: number;
-      pageCount: number;
-      total: number;
-    };
-}
+    page: number;
+    pageSize: number;
+    pageCount: number;
+    total: number;
+  };
+};
 export type Category = {
   id: number;
   documentId: string;

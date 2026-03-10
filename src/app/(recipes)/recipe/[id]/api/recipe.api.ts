@@ -1,7 +1,7 @@
 import axios from "axios";
 import qs from "qs";
-import { STRAPI_BASE_URL } from "/shared/config/api.config";
-import { RecipeData } from "/shared/types/Recipes";
+import { STRAPI_BASE_URL } from "config/api.config";
+import { RecipeData } from "types/Recipes";
 
 export const fetchRecipe = async (id: string) => {
   const query = qs.stringify({

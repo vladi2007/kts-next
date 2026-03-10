@@ -1,1 +1,1 @@
-export { default } from './UseWindowWidth';
+export { default } from "./UseWindowWidth";

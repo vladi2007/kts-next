@@ -1,42 +1,41 @@
-'use client';
-import { type Option } from 'components/MultiDropdown';
-import { useMemo, useCallback } from 'react';
-import { useSearchParams, useRouter } from 'next/navigation';
+"use client";
+import { type Option } from "components/MultiDropdown";
+import { useMemo, useCallback } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
 
 export const useRecipesFilters = (categoryOptions: Option[]) => {
-  const searchParams  = useSearchParams();
-   const router = useRouter();
-  const searchValue = searchParams.get('search') || '';
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const searchValue = searchParams.get("search") || "";
 
-  const page = Number(searchParams.get('page')) || 1;
+  const page = Number(searchParams.get("page")) || 1;
 
   const selectedCategories = useMemo(() => {
     if (!categoryOptions.length) return [];
 
-    const categoriesQuery = searchParams.get('categories');
+    const categoriesQuery = searchParams.get("categories");
     if (!categoriesQuery) return [];
 
-    const selectedKeys = categoriesQuery.split(',');
+    const selectedKeys = categoriesQuery.split(",");
 
     return categoryOptions.filter((c) => selectedKeys.includes(String(c.key)));
   }, [categoryOptions, searchParams]);
 
   const updateParams = useCallback(
     (updates: Record<string, string | null>) => {
-     
-        const params = new URLSearchParams(searchParams.toString());
+      const params = new URLSearchParams(searchParams.toString());
 
-        Object.entries(updates).forEach(([key, value]) => {
-          if (!value) {
-            params.delete(key);
-          } else {
-            params.set(key, value);
-          }
-        });
-        const queryString = params.toString();
-      router.push(queryString ? `?${queryString}` : '/recipes');
+      Object.entries(updates).forEach(([key, value]) => {
+        if (!value) {
+          params.delete(key);
+        } else {
+          params.set(key, value);
+        }
+      });
+      const queryString = params.toString();
+      router.push(queryString ? `?${queryString}` : "/recipes");
     },
-    [router, searchParams]
+    [router, searchParams],
   );
 
   const handleSearchChange = useCallback(
@@ -46,17 +45,17 @@ export const useRecipesFilters = (categoryOptions: Option[]) => {
         page: null,
       });
     },
-    [updateParams]
+    [updateParams],
   );
 
   const handleCategoriesChange = useCallback(
     (val: Option[]) => {
       updateParams({
-        categories: val.length ? val.map((c) => c.key).join(',') : null,
+        categories: val.length ? val.map((c) => c.key).join(",") : null,
         page: null,
       });
     },
-    [updateParams]
+    [updateParams],
   );
 
   const handlePageChange = useCallback(
@@ -65,7 +64,7 @@ export const useRecipesFilters = (categoryOptions: Option[]) => {
         page: newPage > 1 ? String(newPage) : null,
       });
     },
-    [updateParams]
+    [updateParams],
   );
 
   return {

@@ -1,11 +1,17 @@
-'use client';
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+"use client";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
-import Input from '../Input';
-import Text from '../Text';
-import ArrowDownIcon from '../icons/ArrowDownIcon';
+import Input from "../Input";
+import Text from "../Text";
+import ArrowDownIcon from "../icons/ArrowDownIcon";
 
-import styles from './MultiDropdown.module.scss';
+import styles from "./MultiDropdown.module.scss";
 export type Option = {
   /** Ключ варианта, используется для отправки на бек/использования в коде */
   key: string;
@@ -39,24 +45,28 @@ const MultiDropdown: React.FC<MultiDropdownProps> = ({
 }) => {
   const isSelected = useCallback(
     (option: Option) => value.some((v) => v.key === option.key),
-    [value]
+    [value],
   );
   const selectOption = useCallback(
     (option: Option) => {
       if (disabled) return;
-      if (isSelected(option)) return onChange(value.filter((v) => v.key != option.key));
+      if (isSelected(option))
+        return onChange(value.filter((v) => v.key != option.key));
       else return onChange([...value, option]);
     },
-    [disabled, value, isSelected, onChange]
+    [disabled, value, isSelected, onChange],
   );
   const [isOpen, setIsOpen] = useState(false);
-  const [filter, setFilter] = useState('');
+  const [filter, setFilter] = useState("");
   const rootEl = useRef<HTMLDivElement>(null);
   const title = getTitle(value);
   const hasValue = useMemo(() => value.length > 0, [value]);
   const filteredOptions = useMemo(
-    () => options.filter((option) => option.value.toLowerCase().includes(filter.toLowerCase())),
-    [options, filter]
+    () =>
+      options.filter((option) =>
+        option.value.toLowerCase().includes(filter.toLowerCase()),
+      ),
+    [options, filter],
   );
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -64,14 +74,18 @@ const MultiDropdown: React.FC<MultiDropdownProps> = ({
         setIsOpen(false);
       }
     };
-    document.addEventListener('click', handleClickOutside);
+    document.addEventListener("click", handleClickOutside);
     return () => {
-      document.removeEventListener('click', handleClickOutside);
+      document.removeEventListener("click", handleClickOutside);
     };
   }, [rootEl]);
 
   return (
-    <div style={{ width: 300, position: 'relative' }} ref={rootEl} className={`${className}`}>
+    <div
+      style={{ width: 300, position: "relative" }}
+      ref={rootEl}
+      className={`${className}`}
+    >
       <Input
         value={hasValue ? title : filter}
         disabled={disabled}
@@ -92,8 +106,8 @@ const MultiDropdown: React.FC<MultiDropdownProps> = ({
           style={{
             marginTop: 8,
             height: 144,
-            backgroundColor: '#FFFFFF',
-            boxShadow: '0px 4px 10px 0px rgba(0, 0, 0, 0.25)',
+            backgroundColor: "#FFFFFF",
+            boxShadow: "0px 4px 10px 0px rgba(0, 0, 0, 0.25)",
           }}
         >
           {filteredOptions.map((option) => {
@@ -106,16 +120,16 @@ const MultiDropdown: React.FC<MultiDropdownProps> = ({
                 className={styles.option}
                 style={{
                   height: 48,
-                  display: 'flex',
-                  alignItems: 'center',
-                  paddingLeft: '12px',
-                  width: '100%',
+                  display: "flex",
+                  alignItems: "center",
+                  paddingLeft: "12px",
+                  width: "100%",
                 }}
               >
                 <Text
                   view="p-16"
                   weight="normal"
-                  color={selected ? 'accent' : 'primary'}
+                  color={selected ? "accent" : "primary"}
                   className={styles.optionText}
                 >
                   {option.value}
