@@ -1,4 +1,4 @@
-'use client'
+'use client';;
 import React, { useCallback, useMemo } from 'react';
 import type { ImageFormat, RecipeData } from 'types/Recipes';
 

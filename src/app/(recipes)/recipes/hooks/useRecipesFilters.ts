@@ -1,4 +1,4 @@
-'use client'
+'use client';
 import { type Option } from 'components/MultiDropdown';
 import { useMemo, useCallback } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';

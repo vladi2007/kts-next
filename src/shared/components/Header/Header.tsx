@@ -1,4 +1,4 @@
-'use client'
+'use client';
 import useWindowWidth from 'hooks/UseWindowWidth';
 import { useMemo } from 'react';
 import Link from 'next/link'

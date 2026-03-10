@@ -1,4 +1,4 @@
-'use client'
+'use client';
 import { useDebounce } from '@uidotdev/usehooks';
 import Card from 'components/Card';
 import Input from 'components/Input';
@@ -22,7 +22,7 @@ const Recipes = () => {
   const navView = width < 480 ? 'p-12' : width < 768 ? 'p-14' : 'p-20';
 
   const { data: categoriesData, isLoading: categoriesLoading } = useCategoriesQuery();
-
+  
   const categoryOptions: Option[] = useMemo(
     () =>
       categoriesData?.map((c: Category) => ({
@@ -39,18 +39,22 @@ const Recipes = () => {
     handleCategoriesChange,
     handlePageChange,
   } = useRecipesFilters(categoryOptions);
-  const searchParams = useDebounce(searchValue, 1000);
   const selectedCategoryIds = useMemo(
     () => selectedCategories.map((c) => c.key),
     [selectedCategories]
   );
-  const { data, isLoading:recipesLoading } = useRecipesQuery({
-    search: searchParams,
-    page,
-    categories: selectedCategoryIds,
-    pageSize,
-  });
+  const searchParams = useDebounce(searchValue, 1000);
 
+const queryParams = useMemo(
+  () => ({
+    search: searchParams || '',
+    page: page || 1,
+    categories: selectedCategoryIds || [],
+    pageSize,
+  }),
+  [searchParams, page, selectedCategoryIds]
+);
+  const { data, isLoading:recipesLoading } = useRecipesQuery(queryParams);
   return (
     <div className={styles.recipes}>
       <Image style={{ maxWidth: '100%', height: 'auto' }} width={0} height={0} src='/recipes_image.svg' className={styles.recipes__image} alt="Recipes" />
@@ -87,7 +91,7 @@ const Recipes = () => {
         {!recipesLoading && data ? (
           <>
             <div className={styles.recipes__cards}>
-              {data?.data.data.map((r: RecipeData) => {
+              {data.data.map((r: RecipeData) => {
                 const ingredients = r.ingradients
                   .map((i: Ingredient) => `${i.unit} ${i.name}`)
                   .join(' + ');
@@ -110,7 +114,7 @@ const Recipes = () => {
 
             <Pagination
               currentPage={page}
-              pageCount={data?.data.meta.pagination.pageCount}
+              pageCount={data?.meta?.pagination.pageCount}
               onPageChange={handlePageChange}
             />
           </>

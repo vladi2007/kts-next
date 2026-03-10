@@ -1,8 +1,10 @@
+'use client';
 import type { RecipeData } from 'types/Recipes';
 
 import { STORAGE_KEY } from '../Card.config';
 
 export const getSavedRecipes = (): RecipeData[] => {
+  if (typeof window === 'undefined') return [];
   const stored = localStorage.getItem(STORAGE_KEY);
   return stored ? JSON.parse(stored) : [];
 };
