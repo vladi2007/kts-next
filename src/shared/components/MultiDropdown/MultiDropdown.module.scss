@@ -1,0 +1,25 @@
+@use "styles/variables";
+@use "styles/colors";
+.options {
+  position: absolute;
+  margin-top: 8px;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  overflow-y: auto;
+}
+
+.option {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  padding-left: 12px;
+  width: 100%;
+  cursor: pointer;
+
+  &:hover {
+    .optionText {
+      color: colors.$color-gray !important;
+    }
+  }
+}

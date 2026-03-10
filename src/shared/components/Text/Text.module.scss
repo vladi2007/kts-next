@@ -1,0 +1,77 @@
+@use 'styles/variables';
+@use 'styles/colors';
+
+.text {
+  color: colors.$color-black;
+  font-family: 'Roboto', sans-serif;
+  text-align: left;
+  font-weight: 400;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+
+  &__title {
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 48px;
+  }
+
+  &__button {
+    font-size: 18px;
+    line-height: 18px;
+  }
+
+  &__p-20 {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  &__p-18 {
+    font-size: 18px;
+    line-height: 22px;
+  }
+
+  &__p-16 {
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  &__p-14 {
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  &__p-12 {
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  &__p-10 {
+    font-size: 10px;
+    line-height: 14px;
+  }
+
+  &__weight-normal {
+    font-weight: normal;
+  }
+
+  &__weight-medium {
+    font-weight: 600;
+  }
+
+  &__weight-bold {
+    font-weight: bold;
+  }
+
+  &__color-primary {
+    color: colors.$color-black;
+  }
+
+  &__color-secondary {
+    color: colors.$color-gray;
+  }
+
+  &__color-accent {
+    color: colors.$color-primary;
+  }
+}
